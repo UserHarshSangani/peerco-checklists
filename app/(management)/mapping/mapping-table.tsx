@@ -23,6 +23,12 @@ type PosItem = {
 
 type Draft = { recipe: RecipeOption | null; portion: string };
 
+type RecipeRow = { id: string; name: string; direct_item_id: string | null };
+type StockItemRow = { id: string; name: string; count_unit: string; recipe_factor: number };
+type DirectLine = { recipe_id: string; quantity: number };
+
+const STOCK_PREFIX = "item:";
+
 const TABS: { id: Tab; label: string }[] = [
   { id: "unmapped", label: "Unmapped" },
   { id: "mapped", label: "Mapped" },
@@ -42,6 +48,7 @@ export function MappingTable({
   const [tab, setTab] = useState<Tab>("unmapped");
   const [posItems, setPosItems] = useState<PosItem[]>([]);
   const [recipes, setRecipes] = useState<RecipeOption[]>([]);
+  const [stockUnitById, setStockUnitById] = useState<Record<string, string>>({});
   const [unitsByPosItem, setUnitsByPosItem] = useState<Record<string, number>>({});
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
@@ -59,10 +66,21 @@ export function MappingTable({
         .order("pos_name"),
       supabase
         .from("menu_recipes")
-        .select("id, name")
+        .select("id, name, direct_item_id")
         .eq("organization_id", organizationId)
         .eq("active", true)
         .order("name"),
+      supabase
+        .from("inventory_items")
+        .select("id, name, count_unit, recipe_factor")
+        .eq("organization_id", organizationId)
+        .eq("active", true)
+        .order("name"),
+      supabase
+        .from("recipe_lines")
+        .select("recipe_id, quantity, menu_recipes!inner(direct_item_id)")
+        .eq("organization_id", organizationId)
+        .not("menu_recipes.direct_item_id", "is", null),
       outletIds.length > 0
         ? supabase
             .from("pos_sales_daily")
@@ -78,12 +96,31 @@ export function MappingTable({
 
   function applyData(
     itemRows: PosItem[],
-    recipeRows: RecipeOption[],
+    recipeRows: RecipeRow[],
     salesRows: { pos_item_id: string; quantity: number }[],
+    stockRows: StockItemRow[] = [],
+    directLines: DirectLine[] = [],
   ) {
-    const recipeById = new Map(recipeRows.map((recipe) => [recipe.id, recipe.name]));
+    const stockById = new Map(stockRows.map((item) => [item.id, item]));
+    const lineByRecipe = new Map(directLines.map((line) => [line.recipe_id, line.quantity]));
+    // A "sold as is" recipe shows as its stock item; the per-sale amount sits in its one line.
+    const optionFor = (recipe: RecipeRow): RecipeOption => {
+      const stock = recipe.direct_item_id ? stockById.get(recipe.direct_item_id) : undefined;
+      return stock
+        ? { id: STOCK_PREFIX + stock.id, name: stock.name, hint: "stock item" }
+        : { id: recipe.id, name: recipe.name, hint: "recipe" };
+    };
+    const recipeById = new Map(recipeRows.map((recipe) => [recipe.id, recipe]));
     setPosItems(itemRows);
-    setRecipes(recipeRows);
+    setStockUnitById(Object.fromEntries(stockRows.map((item) => [item.id, item.count_unit])));
+    setRecipes([
+      ...recipeRows.filter((recipe) => !recipe.direct_item_id).map(optionFor),
+      ...stockRows.map((item) => ({
+        id: STOCK_PREFIX + item.id,
+        name: item.name,
+        hint: `stock item · ${item.count_unit}`,
+      })),
+    ]);
     const units: Record<string, number> = {};
     for (const row of salesRows) {
       units[row.pos_item_id] = (units[row.pos_item_id] ?? 0) + row.quantity;
@@ -95,9 +132,18 @@ export function MappingTable({
           item.id,
           {
             recipe: item.recipe_id
-              ? { id: item.recipe_id, name: recipeById.get(item.recipe_id) ?? "" }
+              ? recipeById.get(item.recipe_id)
+                ? optionFor(recipeById.get(item.recipe_id)!)
+                : { id: item.recipe_id, name: "" }
               : null,
-            portion: String(item.portion),
+            portion: (() => {
+              const recipe = item.recipe_id ? recipeById.get(item.recipe_id) : undefined;
+              const stock = recipe?.direct_item_id ? stockById.get(recipe.direct_item_id) : undefined;
+              const line = recipe ? lineByRecipe.get(recipe.id) : undefined;
+              return stock && line != null
+                ? String(Number((line / (stock.recipe_factor || 1)).toFixed(3)))
+                : String(item.portion);
+            })(),
           },
         ]),
       ),
@@ -106,7 +152,7 @@ export function MappingTable({
 
   useEffect(() => {
     let cancelled = false;
-    fetchAll().then(([itemsRes, recipesRes, salesRes]) => {
+    fetchAll().then(([itemsRes, recipesRes, stockRes, linesRes, salesRes]) => {
       if (cancelled) return;
       setLoading(false);
       if (itemsRes.error) {
@@ -119,8 +165,10 @@ export function MappingTable({
       }
       applyData(
         (itemsRes.data ?? []) as PosItem[],
-        recipesRes.data ?? [],
+        (recipesRes.data ?? []) as RecipeRow[],
         salesRes.data ?? [],
+        (stockRes.data ?? []) as StockItemRow[],
+        (linesRes.data ?? []) as unknown as DirectLine[],
       );
     });
     return () => {
@@ -130,15 +178,17 @@ export function MappingTable({
   }, [organizationId, outletIds.join(",")]);
 
   async function refresh() {
-    const [itemsRes, recipesRes, salesRes] = await fetchAll();
+    const [itemsRes, recipesRes, stockRes, linesRes, salesRes] = await fetchAll();
     if (itemsRes.error || recipesRes.error) {
       showError((itemsRes.error ?? recipesRes.error)!.message);
       return;
     }
     applyData(
       (itemsRes.data ?? []) as PosItem[],
-      recipesRes.data ?? [],
+      (recipesRes.data ?? []) as RecipeRow[],
       salesRes.data ?? [],
+      (stockRes.data ?? []) as StockItemRow[],
+      (linesRes.data ?? []) as unknown as DirectLine[],
     );
   }
 
@@ -149,7 +199,7 @@ export function MappingTable({
   async function saveMapping(item: PosItem) {
     const draft = drafts[item.id];
     if (!draft.recipe) {
-      setRowErrors((prev) => ({ ...prev, [item.id]: "Choose a recipe." }));
+      setRowErrors((prev) => ({ ...prev, [item.id]: "Choose a recipe or stock item." }));
       return;
     }
     const portion = Number(draft.portion);
@@ -166,6 +216,27 @@ export function MappingTable({
       return next;
     });
     setSavingId(item.id);
+    if (draft.recipe.id.startsWith(STOCK_PREFIX)) {
+      // Sold as is: each sale uses `portion` count units of the stock item.
+      const { data, error } = await supabase.rpc("link_pos_item_to_stock_item", {
+        p_pos_item_id: item.id,
+        p_item_id: draft.recipe.id.slice(STOCK_PREFIX.length),
+        p_per_sale: portion,
+      });
+      setSavingId(null);
+      const result = data as { ok: boolean; reason?: string; unit?: string } | null;
+      if (error || !result?.ok) {
+        showError(
+          error?.message ??
+            (result?.reason === "unit_not_supported"
+              ? `This stock item is counted in "${result.unit}". Set its recipe unit in Catalog, then link it.`
+              : "Couldn't link this item."),
+        );
+        return;
+      }
+      await refresh();
+      return;
+    }
     const { error } = await supabase
       .from("pos_items")
       .update({ recipe_id: draft.recipe.id, portion, status: "mapped" })
@@ -254,10 +325,10 @@ export function MappingTable({
                   Units (30d)
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-muted">
-                  Recipe
+                  Recipe or stock item
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-muted">
-                  Portion
+                  Portion / per sale
                 </th>
                 <th className="px-4 py-3" />
               </tr>
@@ -286,7 +357,7 @@ export function MappingTable({
                         onChange={(recipe) => updateDraft(item.id, { recipe })}
                       />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <input
                         type="number"
                         min="0.001"
@@ -297,6 +368,11 @@ export function MappingTable({
                         }
                         className="w-20 rounded-lg border border-border bg-bg px-3 py-2 text-text focus:border-accent focus:outline-none"
                       />
+                      {draft.recipe?.id.startsWith(STOCK_PREFIX) && (
+                        <span className="ml-2 text-xs text-muted">
+                          {stockUnitById[draft.recipe.id.slice(STOCK_PREFIX.length)] ?? ""} per sale
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-col items-end gap-1">

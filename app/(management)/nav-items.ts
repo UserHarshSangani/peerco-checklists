@@ -23,6 +23,7 @@ import {
   SlidersHorizontal,
   Store,
   Users,
+  UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
 
@@ -52,6 +53,7 @@ export const NAV_ITEMS: NavItem[] = [
     group: "ANALYSE",
     roles: ["peerco_admin", "owner"],
   },
+  { href: "/item-sales", label: "Item sales", icon: UtensilsCrossed, group: "ANALYSE" },
   { href: "/variance", label: "Variance", icon: Scale, group: "ANALYSE" },
   { href: "/reports", label: "Reports", icon: FileSpreadsheet, group: "ANALYSE" },
   { href: "/team/staff", label: "People", icon: Contact, group: "TEAM" },

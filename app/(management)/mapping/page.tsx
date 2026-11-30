@@ -34,6 +34,10 @@ export default function MappingPage() {
             Brand: {selectedOutlet.organizationName}
           </p>
         )}
+        <p className="mt-1 text-sm text-muted">
+          Link each POS item to a recipe, or straight to a stock item when it&apos;s sold as
+          bought (water bottles, soft drinks). Linked sales reduce stock on hand.
+        </p>
       </div>
 
       <MappingTable

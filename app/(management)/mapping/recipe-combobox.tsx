@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-export type RecipeOption = { id: string; name: string };
+/** A recipe, or a stock item (id "item:<uuid>") a POS item can be linked to directly. */
+export type RecipeOption = { id: string; name: string; hint?: string };
 
 export function RecipeCombobox({
   recipes,
@@ -35,7 +36,7 @@ export function RecipeCombobox({
     : recipes.slice(0, 20);
 
   return (
-    <div className="relative w-56">
+    <div className="relative w-64">
       <input
         type="text"
         value={query}
@@ -46,7 +47,7 @@ export function RecipeCombobox({
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => window.setTimeout(() => setOpen(false), 150)}
-        placeholder="Search recipe…"
+        placeholder="Search recipe or stock item…"
         className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
       />
       {open && filtered.length > 0 && (
@@ -63,6 +64,9 @@ export function RecipeCombobox({
                 className="block w-full px-3 py-2 text-left text-sm text-text hover:bg-border/30"
               >
                 {recipe.name}
+                {recipe.hint && (
+                  <span className="ml-2 text-xs text-muted">{recipe.hint}</span>
+                )}
               </button>
             </li>
           ))}

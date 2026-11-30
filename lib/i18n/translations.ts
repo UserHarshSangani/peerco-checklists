@@ -1378,6 +1378,7 @@ const coreDictionary = {
     mr: "स्टॉक क्रियाकलाप पाहण्यासाठी एक आउटलेट निवडा.",
   },
   "stock.dateLabel": { en: "Date", hi: "तारीख", mr: "तारीख" },
+  "stock.onHandTab": { en: "In stock", hi: "स्टॉक में", mr: "स्टॉकमध्ये" },
   "stock.countsTab": { en: "Counts", hi: "गिनती", mr: "मोजणी" },
   "stock.receiptsTab": { en: "Receipts", hi: "रसीदें", mr: "पावत्या" },
   "stock.wastageTab": { en: "Wastage", hi: "बर्बादी", mr: "वाया गेलेला माल" },

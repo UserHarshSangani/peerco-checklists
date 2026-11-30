@@ -5,16 +5,17 @@ import { todayInKolkata } from "@/lib/date";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { useOutletContext } from "../outlet-context";
 import { CountsTab } from "./counts-tab";
+import { OnHandTab } from "./on-hand-tab";
 import { ReceiptsTab } from "./receipts-tab";
 import { WastageTab } from "./wastage-tab";
 
-type Tab = "counts" | "receipts" | "wastage";
+type Tab = "on_hand" | "counts" | "receipts" | "wastage";
 
 export default function StockPage() {
   const { t } = useLanguage();
   const { selectedOutlet } = useOutletContext();
   const [date, setDate] = useState(() => todayInKolkata());
-  const [tab, setTab] = useState<Tab>("counts");
+  const [tab, setTab] = useState<Tab>("on_hand");
 
   if (!selectedOutlet) {
     return (
@@ -25,6 +26,7 @@ export default function StockPage() {
   }
 
   const tabs: { id: Tab; label: string }[] = [
+    { id: "on_hand", label: t("stock.onHandTab") },
     { id: "counts", label: t("stock.countsTab") },
     { id: "receipts", label: t("stock.receiptsTab") },
     { id: "wastage", label: t("stock.wastageTab") },
@@ -65,6 +67,13 @@ export default function StockPage() {
         ))}
       </div>
 
+      {tab === "on_hand" && (
+        <OnHandTab
+          key={`on-hand-${selectedOutlet.id}-${date}`}
+          outletId={selectedOutlet.id}
+          date={date}
+        />
+      )}
       {tab === "counts" && (
         <CountsTab
           key={`counts-${selectedOutlet.id}-${date}`}
