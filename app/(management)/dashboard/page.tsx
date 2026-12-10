@@ -147,10 +147,10 @@ export default function DashboardPage() {
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-bold text-text">
+          <h1 className="page-title">
             {greetingForHour()}
             {firstName ? `, ${firstName}` : ""}
-          </h2>
+          </h1>
           <p className="text-sm text-muted">
             {isToday
               ? "Here's what's happening across your outlets today."

@@ -67,9 +67,9 @@ export function StaffPickerScreen({
         </button>
       </header>
       <main className="flex-1 p-4 sm:p-6">
-        <h2 className="mb-1 font-serif text-2xl font-bold text-text">
+        <h1 className="page-title mb-1">
           {t("tablet.selectYourName")}
-        </h2>
+        </h1>
         <p className="mb-6 text-sm text-muted">{outlet.name}</p>
 
         {loading && <SkeletonList rows={4} rowClassName="h-24" />}

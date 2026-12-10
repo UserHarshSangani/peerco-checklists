@@ -169,7 +169,7 @@ export function ImportModal({
                 <p className="mb-1 text-xs font-semibold tracking-wide text-muted uppercase">
                   Top items
                 </p>
-                <ul className="flex flex-col gap-0.5 text-sm text-text">
+                <ul className="flex flex-col gap-1 text-sm text-text">
                   {preview.topItems.map((item) => (
                     <li key={item.name} className="flex justify-between gap-3">
                       <span className="truncate">{item.name}</span>

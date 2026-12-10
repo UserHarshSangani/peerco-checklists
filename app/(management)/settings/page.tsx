@@ -12,7 +12,7 @@ import { ChangePasswordCard } from "./change-password-card";
 export default function SettingsPage() {
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-6 font-serif text-xl font-bold text-text">Settings</h2>
+      <h1 className="page-title mb-4">Settings</h1>
 
       <div className="flex max-w-md flex-col gap-4">
         <Card>

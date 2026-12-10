@@ -112,9 +112,9 @@ function ChooseOutlet({
         </div>
       </header>
       <main className="flex-1 p-4 sm:p-6">
-        <h2 className="mb-6 text-xl font-semibold text-text">
+        <h1 className="page-title mb-4">
           {t("tablet.chooseOutlet")}
-        </h2>
+        </h1>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {outlets.map((outlet) => (
             <button
@@ -253,9 +253,9 @@ function OutletHome({
     <div className="flex min-h-dvh flex-col bg-bg">
       {header}
       <main className="flex-1 p-4 sm:p-6">
-        <h2 className="mb-6 font-serif text-2xl font-bold text-text">
+        <h1 className="page-title mb-4">
           {t("tablet.home.heading")}
-        </h2>
+        </h1>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <HomeTileButton
             icon={<Fingerprint className="h-full w-full" />}
@@ -384,9 +384,9 @@ function TemplatesList({
         >
           ‹ {t("common.back")}
         </button>
-        <h2 className="mb-6 text-xl font-semibold text-text">
+        <h1 className="page-title mb-4">
           {t("common.checklistsHeading")}
-        </h2>
+        </h1>
         {loading && <SkeletonList rows={3} rowClassName="h-24" />}
         {loadError && (
           <p className="text-danger">

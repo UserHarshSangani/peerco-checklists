@@ -114,7 +114,7 @@ export default function StaffRecordPage() {
         <div className="flex max-w-3xl flex-col gap-4">
           <div className="flex items-center gap-3">
             <Avatar name={record.staff.name} size="lg" src={record.photoUrl} />
-            <h2 className="font-serif text-2xl font-bold text-text">{record.staff.name}</h2>
+            <h1 className="page-title">{record.staff.name}</h1>
           </div>
           <Tabs tabs={tabs} value={tab} onChange={setTab} />
           {tab === "profile" && <ProfileTab record={record} onSaved={load} />}

@@ -216,32 +216,34 @@ function ChecklistPreviewTable({
           {checklist.active === false ? "Inactive" : "Active"}
         </p>
       </div>
-      <table className="min-w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-border">
-            <th className="px-3 py-2 text-left font-semibold text-muted">#</th>
-            <th className="px-3 py-2 text-left font-semibold text-muted">Section</th>
-            <th className="px-3 py-2 text-left font-semibold text-muted">Item</th>
-            <th className="px-3 py-2 text-left font-semibold text-muted">Required</th>
-            <th className="px-3 py-2 text-left font-semibold text-muted">Photo required</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((item, index) => (
-            <tr key={index} className="border-b border-border last:border-0">
-              <td className="px-3 py-2 text-muted">{index + 1}</td>
-              <td className="px-3 py-2 whitespace-nowrap text-text">{item.section ?? "—"}</td>
-              <td className="px-3 py-2 text-text">{item.label}</td>
-              <td className="px-3 py-2 whitespace-nowrap text-text">
-                {item.required === false ? "No" : "Yes"}
-              </td>
-              <td className="px-3 py-2 whitespace-nowrap text-text">
-                {item.requires_photo ? "Yes" : "No"}
-              </td>
+      <div className="overflow-x-auto">
+        <table className="min-w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-border">
+              <th className="px-3 py-2 text-left font-semibold text-muted">#</th>
+              <th className="px-3 py-2 text-left font-semibold text-muted">Section</th>
+              <th className="px-3 py-2 text-left font-semibold text-muted">Item</th>
+              <th className="px-3 py-2 text-left font-semibold text-muted">Required</th>
+              <th className="px-3 py-2 text-left font-semibold text-muted">Photo required</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {items.map((item, index) => (
+              <tr key={index} className="border-b border-border last:border-0">
+                <td className="px-3 py-2 text-muted">{index + 1}</td>
+                <td className="px-3 py-2 whitespace-nowrap text-text">{item.section ?? "—"}</td>
+                <td className="px-3 py-2 text-text">{item.label}</td>
+                <td className="px-3 py-2 whitespace-nowrap text-text">
+                  {item.required === false ? "No" : "Yes"}
+                </td>
+                <td className="px-3 py-2 whitespace-nowrap text-text">
+                  {item.requires_photo ? "Yes" : "No"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

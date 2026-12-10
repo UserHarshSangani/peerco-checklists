@@ -9,7 +9,7 @@ export function OutletPicker() {
 
   if (outlets.length === 0) {
     return (
-      <div className="border-b border-border bg-surface lg:mx-3 lg:mt-3 lg:rounded-2xl lg:border-0 lg:ring-1 lg:ring-border px-6 py-4">
+      <div className="border-b border-border bg-surface lg:mx-3 lg:mt-3 lg:px-3 lg:rounded-2xl lg:border-0 lg:ring-1 lg:ring-border px-6 py-4">
         <p className="text-sm text-muted">{t("common.noOutlets")}</p>
       </div>
     );
@@ -25,7 +25,7 @@ export function OutletPicker() {
   const showGroups = groups.size > 1;
 
   return (
-    <div className="flex items-center gap-3 border-b border-border bg-surface lg:mx-3 lg:mt-3 lg:rounded-2xl lg:border-0 lg:ring-1 lg:ring-border px-6 py-3">
+    <div className="flex items-center gap-3 border-b border-border bg-surface lg:mx-3 lg:mt-3 lg:px-3 lg:rounded-2xl lg:border-0 lg:ring-1 lg:ring-border px-6 py-3">
       <label
         htmlFor="outlet-picker"
         className="text-sm font-medium text-muted"

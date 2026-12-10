@@ -73,10 +73,10 @@ export function GullakBoard({ outletId }: { outletId: string }) {
   return (
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-4 max-w-2xl">
-        <h2 className="mb-1 flex items-center gap-2 font-serif text-xl font-bold text-text">
+        <h1 className="page-title mb-1 flex items-center gap-2">
           <PiggyBank className="h-5 w-5 text-accent" aria-hidden="true" />
           {t("team.gullak.title")}
-        </h2>
+        </h1>
         <p className="text-sm text-muted">{t("team.gullak.subtitle")}</p>
         <p className="mt-1 text-sm text-muted">
           {t("team.gullak.rules", {

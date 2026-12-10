@@ -85,9 +85,9 @@ export function StockCountFlow({
       <div className="flex min-h-dvh flex-col bg-bg">
         <TopBar onBack={onExit} title={t("tablet.stock.countTitle")} />
         <main className="flex-1 p-4 sm:p-6">
-          <h2 className="mb-6 text-xl font-semibold text-text">
+          <h1 className="page-title mb-4">
             {t("tablet.stock.chooseKind")}
-          </h2>
+          </h1>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <button
               type="button"
