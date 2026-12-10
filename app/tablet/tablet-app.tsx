@@ -22,6 +22,7 @@ import {
 import { StaffChip } from "./staff-chip";
 import { LogoutButton } from "@/components/logout-button";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { ClickSoundToggle } from "@/components/ui/click-sound";
 import { LanguageSwitcher } from "@/components/language/language-switcher";
 import { IconCircle } from "@/components/ui/icon-circle";
 import { StatusPill } from "@/components/ui/status-pill";
@@ -106,6 +107,7 @@ function ChooseOutlet({
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
+        <ClickSoundToggle />
           <LogoutButton />
         </div>
       </header>
@@ -194,6 +196,7 @@ function OutletHome({
         )}
         <LanguageSwitcher />
         <ThemeToggle />
+        <ClickSoundToggle />
         <LogoutButton />
       </div>
     </header>

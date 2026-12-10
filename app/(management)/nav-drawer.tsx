@@ -46,7 +46,7 @@ export function NavDrawer({
                       href={item.href}
                       onClick={onClose}
                       className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-base font-medium transition ${
-                        active ? "bg-accent/15 text-accent" : "text-text hover:bg-border/30"
+                        active ? "bg-accent text-accent-fg" : "text-text hover:bg-accent/10"
                       }`}
                     >
                       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />

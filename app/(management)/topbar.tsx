@@ -21,7 +21,7 @@ export function Topbar({
 
   return (
     <>
-      <header className="safe-top flex min-h-16 items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
+      <header className="safe-top sticky top-0 z-20 flex min-h-16 items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6 lg:top-3 lg:mx-3 lg:mt-3 lg:rounded-2xl lg:border-0 lg:shadow-sm lg:ring-1 lg:ring-border">
         <button
           type="button"
           onClick={() => setShowNav(true)}

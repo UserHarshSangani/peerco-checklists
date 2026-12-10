@@ -22,7 +22,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-dvh flex-col bg-bg lg:flex-row">
-      <div className="safe-top hidden flex-1 flex-col justify-between bg-sidebar p-12 text-sidebar-fg lg:flex">
+      <div className="safe-top relative m-3 hidden flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-sidebar bg-[radial-gradient(70%_60%_at_15%_10%,#2fa58c_0%,transparent_70%),radial-gradient(60%_50%_at_90%_100%,#0b3f37_0%,transparent_70%)] p-12 text-sidebar-fg shadow-[0_20px_50px_-20px_rgb(15_93_80/0.6)] lg:flex">
         <span className="font-serif text-3xl font-bold">PeerCo</span>
         <div>
           <span className="font-serif text-5xl font-bold">Daybook</span>
@@ -34,7 +34,7 @@ export default function LoginPage() {
       <div className="safe-bottom flex flex-1 items-center justify-center p-6">
         <form
           action={formAction}
-          className="w-full max-w-sm rounded-3xl bg-surface p-8 shadow-sm ring-1 ring-border lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0"
+          className="w-full max-w-sm rounded-3xl bg-surface p-8 shadow-sm ring-1 ring-border"
         >
           <div className="mb-8 text-center lg:hidden">
             <span className="font-serif text-2xl font-bold text-text">PeerCo</span>

@@ -4,6 +4,7 @@ import packageJson from "../../../package.json";
 import { APP_NAME } from "@/lib/brand";
 import { LanguageSwitcher } from "@/components/language/language-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { ClickSoundToggle } from "@/components/ui/click-sound";
 import { LogoutButton } from "@/components/logout-button";
 import { Card } from "@/components/ui/card";
 import { ChangePasswordCard } from "./change-password-card";
@@ -22,6 +23,14 @@ export default function SettingsPage() {
         <Card>
           <p className="mb-2 text-sm font-semibold text-text">Theme</p>
           <ThemeToggle />
+        </Card>
+
+        <Card className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-text">Tap sound</p>
+            <p className="text-xs text-muted">A soft click when you tap buttons</p>
+          </div>
+          <ClickSoundToggle />
         </Card>
 
         <ChangePasswordCard />

@@ -31,7 +31,13 @@ export function BottomTabBar() {
               active ? "text-accent" : "text-muted"
             }`}
           >
-            <Icon className="h-5 w-5" aria-hidden="true" />
+            <span
+              className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
+                active ? "bg-accent/15" : ""
+              }`}
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
             {item.label}
           </Link>
         );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Camera, Check, RotateCcw } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -232,7 +233,8 @@ export function PhotoCapture({
         </div>
       )}
 
-      {pending && (
+      {pending &&
+        createPortal(
         <div className="fixed inset-0 z-100 flex flex-col bg-black">
           {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview, never re-fetched */}
           <img
@@ -255,8 +257,9 @@ export function PhotoCapture({
               {t("tablet.usePhoto")}
             </Button>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
