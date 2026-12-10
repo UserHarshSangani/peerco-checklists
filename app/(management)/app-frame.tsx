@@ -48,7 +48,7 @@ export function AppFrame({
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar role={role} userName={userName} badgeCounts={badgeCounts} />
         {outletPicker}
-        <div className="flex flex-1 flex-col pb-16 lg:pb-0">{children}</div>
+        <div className="flex flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</div>
         <BottomTabBar />
       </div>
     </div>

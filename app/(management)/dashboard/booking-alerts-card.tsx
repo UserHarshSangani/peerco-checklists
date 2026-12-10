@@ -51,7 +51,7 @@ export function BookingAlertsCard({ outlets }: { outlets: ManagedOutlet[] }) {
   }
 
   return (
-    <div className="rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-border">
+    <div className="rounded-2xl bg-surface p-4 shadow-sm sm:p-5 ring-1 ring-border">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3 className="font-serif text-base font-bold text-text">Booking slot alerts</h3>
         {count > 0 && (

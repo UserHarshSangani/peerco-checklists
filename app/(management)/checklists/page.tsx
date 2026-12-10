@@ -150,9 +150,9 @@ function ChecklistsForOutlet({ outletId }: { outletId: string }) {
   return (
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-serif text-xl font-bold text-text">
+        <h1 className="page-title">
           {t("common.checklistsHeading")}
-        </h2>
+        </h1>
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="secondary" onClick={() => setShowUploadModal(true)}>
             Upload checklist
@@ -196,7 +196,7 @@ function ChecklistsForOutlet({ outletId }: { outletId: string }) {
               )}
             </div>
 
-            <label className="flex items-center gap-1.5 text-xs text-muted">
+            <label className="flex items-center gap-2 text-xs text-muted">
               Due by
               <input
                 type="time"

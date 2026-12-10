@@ -38,9 +38,9 @@ export default function CatalogPage() {
 
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-4 font-serif text-xl font-bold text-text">
+      <h1 className="page-title mb-4">
         {t("catalog.heading")}
-      </h2>
+      </h1>
       {selectedOutlet.organizationName && (
         <p className="mb-4 text-sm text-muted">
           {t("catalog.brandLabel", { brand: selectedOutlet.organizationName })}

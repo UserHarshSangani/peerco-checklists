@@ -191,9 +191,9 @@ function OutletEditor({ outletId }: { outletId: string }) {
 
       {!loading && !loadError && (
         <div className="max-w-lg">
-          <h2 className="mb-6 font-serif text-xl font-bold text-text">
+          <h1 className="page-title mb-4">
             {outletName}
-          </h2>
+          </h1>
 
           <div className="mb-6 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-border">
             <Button

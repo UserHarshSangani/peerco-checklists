@@ -307,7 +307,7 @@ export function CoverBoard({ outletId, prefill }: { outletId: string; prefill: C
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
-          <h2 className="mb-1 font-serif text-xl font-bold text-text">{t("team.cover.heading")}</h2>
+          <h1 className="page-title mb-1">{t("team.cover.heading")}</h1>
           <p className="text-sm text-muted">{t("team.cover.intro")}</p>
         </div>
         <PushToggle />

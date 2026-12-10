@@ -209,7 +209,7 @@ export function EnterSlotsDrawer({
             className="mb-2 w-full rounded-lg border border-border bg-bg px-4 py-3 text-base text-text placeholder:text-muted focus:border-accent focus:outline-none"
           />
           {parsed.length > 0 && (
-            <div className="mb-2 flex flex-wrap gap-1.5">
+            <div className="mb-2 flex flex-wrap gap-2">
               {parsed.map((time) => (
                 <span
                   key={time}

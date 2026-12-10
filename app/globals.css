@@ -12,7 +12,7 @@
   --color-surface: rgb(255 255 255 / 0.66); /* frosted glass panels */
   --color-border: rgb(18 60 52 / 0.1);
   --color-text: #13231f;
-  --color-muted: #5f716b;
+  --color-muted: #485a54; /* ≥4.5:1 on glass and on the bare haze */
 
   /* Deep teal brand surface (login brand panel). */
   --color-sidebar: #0f5d50;
@@ -119,11 +119,11 @@
   --color-info-bg: var(--color-info-bg);
   --color-info-fg: var(--color-info-fg);
 
-  --font-sans: var(--font-manrope), var(--font-inter), var(--font-noto-sans-deva),
+  --font-sans: var(--font-manrope), var(--font-noto-sans-deva),
     ui-sans-serif, system-ui, sans-serif;
   /* Display face for titles/wordmark — the redesign uses the same soft
      geometric sans (tighter, bolder) rather than a serif. */
-  --font-serif: var(--font-manrope), var(--font-noto-serif-deva), ui-sans-serif,
+  --font-serif: var(--font-manrope), var(--font-noto-sans-deva), ui-sans-serif,
     system-ui, sans-serif;
   --font-hand: var(--font-caveat), cursive;
   --font-mono: var(--font-geist-mono);
@@ -131,6 +131,17 @@
   --animate-toast-in: toast-in 0.2s ease-out;
   --animate-shake: shake 0.4s ease-in-out;
   --animate-rise-in: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* One page-title style for every screen (24/32, bold, tight). Spacing
+   below it is set per page: mb-1 when a subtitle follows, mb-4 otherwise. */
+@utility page-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
 }
 
 @keyframes rise-in {
@@ -334,6 +345,33 @@ main > * {
 
 ::selection {
   background: rgb(20 112 96 / 0.2);
+}
+
+/* ---------- Touch ergonomics ----------
+   On touch screens: fields at 16px+ so iOS doesn't zoom on focus, and every
+   compact control grows to a 44px tap target. Desktop keeps the denser
+   sizes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  [class*="min-h-[32px]"],
+  [class*="min-h-[36px]"],
+  [class*="min-h-[40px]"] {
+    min-height: 44px;
+  }
+  [class*="min-w-[32px]"],
+  [class*="min-w-[40px]"] {
+    min-width: 44px;
+  }
+  button.h-9.w-9,
+  button.h-8.w-8 {
+    height: 44px;
+    width: 44px;
+  }
 }
 
 /* Safe-area helpers for notches / home indicators when installed as an app */

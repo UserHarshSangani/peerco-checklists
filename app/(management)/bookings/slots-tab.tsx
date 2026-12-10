@@ -194,7 +194,7 @@ export function SlotsTab({
                     {snapshot ? (
                       <>
                         {slots.length > 0 ? (
-                          <div className="mb-3 flex flex-wrap gap-1.5">
+                          <div className="mb-3 flex flex-wrap gap-2">
                             {slots.map((slot) => (
                               <span
                                 key={slot}
@@ -213,14 +213,14 @@ export function SlotsTab({
                         )}
 
                         {snapshot.party_size && (
-                          <p className="mb-3 flex items-center gap-1.5 text-sm text-muted">
+                          <p className="mb-3 flex items-center gap-2 text-sm text-muted">
                             <Users className="h-4 w-4" aria-hidden="true" />
                             Party size {snapshot.party_size}
                           </p>
                         )}
 
                         {snapshot.window_labels && snapshot.window_labels.length > 0 && (
-                          <div className="mb-3 flex flex-wrap gap-1.5">
+                          <div className="mb-3 flex flex-wrap gap-2">
                             {snapshot.window_labels.map((w, i) => (
                               <span
                                 key={i}

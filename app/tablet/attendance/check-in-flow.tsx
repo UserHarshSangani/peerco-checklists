@@ -254,7 +254,7 @@ export function CheckInFlow({ outlet, onExit }: { outlet: Outlet; onExit: () => 
         <p className="font-medium text-text">{outlet.name}</p>
       </header>
       <main className="flex-1 p-4 sm:p-6">
-        <h2 className="mb-1 font-serif text-2xl font-bold text-text">{t("team.checkin.heading")}</h2>
+        <h1 className="page-title mb-1">{t("team.checkin.heading")}</h1>
         <p className="mb-6 text-sm text-muted">{t("team.checkin.intro")}</p>
         {loadError && <p className="text-danger">{t("common.loadStaffError", { error: loadError })}</p>}
         {!people && !loadError && <SkeletonList rows={4} rowClassName="h-28" />}

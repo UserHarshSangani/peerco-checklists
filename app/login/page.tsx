@@ -34,7 +34,7 @@ export default function LoginPage() {
       <div className="safe-bottom flex flex-1 items-center justify-center p-6">
         <form
           action={formAction}
-          className="w-full max-w-sm rounded-3xl bg-surface p-8 shadow-sm ring-1 ring-border"
+          className="w-full max-w-sm rounded-3xl bg-surface p-6 shadow-sm sm:p-8 ring-1 ring-border"
         >
           <div className="mb-8 text-center lg:hidden">
             <span className="font-serif text-2xl font-bold text-text">PeerCo</span>

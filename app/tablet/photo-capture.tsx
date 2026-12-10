@@ -203,7 +203,7 @@ export function PhotoCapture({
               </span>
             )}
           </div>
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-2">
             <span
               className={`text-sm font-medium ${
                 state.status === "uploaded"

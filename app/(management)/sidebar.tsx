@@ -28,7 +28,7 @@ export function Sidebar({
           if (groupItems.length === 0) return null;
           return (
             <div key={group} className="mb-6">
-              <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-widest text-muted">
+              <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-widest text-muted">
                 {group}
               </p>
               <ul className="flex flex-col gap-1">

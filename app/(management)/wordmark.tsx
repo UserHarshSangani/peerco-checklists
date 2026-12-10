@@ -15,7 +15,7 @@ export function Wordmark({
   const subClass = tone === "on-dark" ? "text-sidebar-fg/70" : "text-muted";
 
   const content = (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-3">
       <span
         aria-hidden="true"
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2a9b84] to-[#0f5d50] text-lg font-extrabold text-white shadow-[0_6px_14px_-6px_rgb(15_93_80/0.7),inset_0_1px_0_rgb(255_255_255/0.3)]"

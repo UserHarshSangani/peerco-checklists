@@ -289,9 +289,9 @@ function TemplateEditor({ templateId }: { templateId: string }) {
         <>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-xl font-bold text-text">
+              <h1 className="page-title">
                 {template.name}
-              </h2>
+              </h1>
               <p className="text-sm text-muted">
                 {kindLabels[template.kind]} ·{" "}
                 {template.active ? t("manager.active") : t("manager.inactive")}
@@ -398,7 +398,7 @@ function TemplateEditor({ templateId }: { templateId: string }) {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="flex items-center gap-1.5 text-xs text-muted">
+                          <label className="flex items-center gap-2 text-xs text-muted">
                             Section
                             <input
                               type="text"

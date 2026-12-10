@@ -35,9 +35,9 @@ export default function StockPage() {
   return (
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-serif text-xl font-bold text-text">
+        <h1 className="page-title">
           {t("stock.heading")}
-        </h2>
+        </h1>
         <label className="flex items-center gap-2 text-sm font-medium text-muted">
           {t("stock.dateLabel")}
           <input

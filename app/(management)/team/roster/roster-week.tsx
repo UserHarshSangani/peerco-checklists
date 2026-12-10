@@ -220,7 +220,7 @@ export function RosterWeek({ outletId }: { outletId: string }) {
 
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-1 font-serif text-xl font-bold text-text">{t("team.roster.heading")}</h2>
+      <h1 className="page-title mb-1">{t("team.roster.heading")}</h1>
       <p className="mb-4 max-w-2xl text-sm text-muted">{t("team.roster.intro")}</p>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">

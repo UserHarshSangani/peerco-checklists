@@ -177,7 +177,7 @@ export function LineRow({
               <span className="text-xs text-muted">{orderDisplayUnit(line)}</span>
             </div>
           ) : (
-            <p className="flex items-center gap-1.5 text-text">
+            <p className="flex items-center gap-2 text-text">
               <Lock className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
               {formatQuantity(orderDisplayQty(line))} {orderDisplayUnit(line)}
             </p>

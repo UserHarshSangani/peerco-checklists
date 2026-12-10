@@ -165,7 +165,7 @@ export function LeaveBoard({ outletId }: { outletId: string }) {
   if (!data) {
     return (
       <main className="flex-1 p-4 sm:p-6">
-        <h2 className="mb-4 font-serif text-xl font-bold text-text">{t("team.leave.heading")}</h2>
+        <h1 className="page-title mb-4">{t("team.leave.heading")}</h1>
         <SkeletonList />
       </main>
     );
@@ -229,7 +229,7 @@ export function LeaveBoard({ outletId }: { outletId: string }) {
 
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-4 font-serif text-xl font-bold text-text">{t("team.leave.heading")}</h2>
+      <h1 className="page-title mb-4">{t("team.leave.heading")}</h1>
 
       <section className="mb-6 max-w-3xl">
         <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t("team.leave.waiting")}</h3>

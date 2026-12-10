@@ -62,7 +62,7 @@ export default function ReportsPage() {
   return (
     <main className="flex-1 p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="font-serif text-xl font-bold text-text">Reports</h2>
+        <h1 className="page-title">Reports</h1>
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col text-sm text-muted">
             Outlet

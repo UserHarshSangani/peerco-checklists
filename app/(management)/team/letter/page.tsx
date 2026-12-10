@@ -81,7 +81,7 @@ function Editor({ organizationId }: { organizationId: string }) {
 
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-1 font-serif text-xl font-bold text-text">{t("team.letterTemplate.heading")}</h2>
+      <h1 className="page-title mb-1">{t("team.letterTemplate.heading")}</h1>
       <p className="mb-4 max-w-2xl text-sm text-muted">{t("team.letterTemplate.intro")}</p>
       {loading ? (
         <SkeletonList rows={6} rowClassName="h-10" />
@@ -89,7 +89,7 @@ function Editor({ organizationId }: { organizationId: string }) {
         <div className="flex max-w-3xl flex-col gap-4">
           <Card>
             <p className="mb-2 text-sm font-semibold text-text">{t("team.letterTemplate.placeholders")}</p>
-            <p className="flex flex-wrap gap-1.5">
+            <p className="flex flex-wrap gap-2">
               {LETTER_PLACEHOLDERS.map((p) => (
                 <code key={p} className="rounded bg-border/40 px-1.5 py-0.5 text-xs text-text">{`{{${p}}}`}</code>
               ))}

@@ -53,7 +53,7 @@ export function StaffHome({ linked, name, outletName, joiningDate, mobile, pay, 
       <header className="flex items-center justify-between gap-3 pt-2">
         <div className="min-w-0">
           <p className="text-sm text-muted">{outletName ?? "PeerCo Daybook"}</p>
-          <h1 className="truncate font-serif text-2xl font-bold text-text">
+          <h1 className="page-title truncate">
             {name ? t("team.me.hello", { name }) : t("team.me.helloNoName")}
           </h1>
         </div>

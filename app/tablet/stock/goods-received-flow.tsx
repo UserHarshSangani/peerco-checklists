@@ -102,9 +102,9 @@ export function GoodsReceivedFlow({
       <div className="flex min-h-dvh flex-col bg-bg">
         <TopBar onBack={onExit} title={t("tablet.receipt.title")} />
         <main className="flex-1 p-4 sm:p-6">
-          <h2 className="mb-6 text-xl font-semibold text-text">
+          <h1 className="page-title mb-4">
             {t("tablet.receipt.chooseVendor")}
-          </h2>
+          </h1>
           {lists.vendors.length === 0 && (
             <EmptyState title={t("tablet.receipt.noVendors")} />
           )}

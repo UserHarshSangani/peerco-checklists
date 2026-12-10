@@ -112,7 +112,7 @@ function TeamSettingsForOutlet({ outletId }: { outletId: string }) {
 
   return (
     <main className="flex-1 p-4 sm:p-6">
-      <h2 className="mb-1 font-serif text-xl font-bold text-text">{t("team.settings.heading")}</h2>
+      <h1 className="page-title mb-1">{t("team.settings.heading")}</h1>
       <p className="mb-4 max-w-2xl text-sm text-muted">{t("team.settings.intro")}</p>
       <StatusPill tone="warning" icon={<AlertTriangle className="h-3.5 w-3.5" />} className="mb-6">
         {t("team.settings.verifyCount", { count: VERIFY_COUNT })}
