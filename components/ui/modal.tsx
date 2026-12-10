@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 const DEFAULT_PANEL_CLASSNAME =
   "max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-surface p-6 shadow-xl outline-none";
@@ -61,7 +62,7 @@ export function Modal({
     panelClassName ??
     (variant === "bottom" ? DRAWER_PANEL_CLASSNAME : DEFAULT_PANEL_CLASSNAME);
 
-  return (
+  const dialog = (
     <div
       className={`fixed inset-0 z-50 flex bg-black/50 ${
         variant === "bottom"
@@ -91,6 +92,12 @@ export function Modal({
       </div>
     </div>
   );
+
+  // Portalled to <body> so a dialog opened from inside a frosted-glass card
+  // (backdrop-filter makes that card the box `position: fixed` resolves
+  // against) still covers the whole screen.
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.body);
 }
 
 // A bottom sheet — same dialog behaviour as Modal (focus trap, Escape,

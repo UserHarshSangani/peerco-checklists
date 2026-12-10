@@ -17,9 +17,9 @@ export function Sidebar({
   const items = navItemsForRole(role);
 
   return (
-    <aside className="safe-top hidden w-64 shrink-0 flex-col bg-sidebar px-4 py-6 text-sidebar-fg lg:flex">
-      <div className="mb-8 px-2">
-        <Wordmark tone="on-dark" />
+    <aside className="safe-top sticky top-3 m-3 mr-0 hidden h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col rounded-3xl bg-surface px-3 py-5 text-text shadow-sm ring-1 ring-border lg:flex">
+      <div className="mb-6 px-2">
+        <Wordmark />
       </div>
 
       <nav className="flex-1 overflow-y-auto">
@@ -28,7 +28,7 @@ export function Sidebar({
           if (groupItems.length === 0) return null;
           return (
             <div key={group} className="mb-6">
-              <p className="mb-2 px-3 text-xs font-semibold tracking-widest text-sidebar-fg/60">
+              <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-widest text-muted">
                 {group}
               </p>
               <ul className="flex flex-col gap-1">
@@ -41,10 +41,10 @@ export function Sidebar({
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
+                        className={`flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
                           active
-                            ? "bg-sidebar-pressed text-sidebar-fg"
-                            : "text-sidebar-fg/80 hover:bg-sidebar-pressed/60 hover:text-sidebar-fg"
+                            ? "bg-accent text-accent-fg shadow-[0_6px_16px_-8px_rgb(20_112_96/0.6)]"
+                            : "text-text/80 hover:bg-accent/10 hover:text-text"
                         }`}
                       >
                         <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function Sidebar({
         })}
       </nav>
 
-      <p className="font-hand px-2 pt-4 text-xl text-sidebar-fg/80">{APP_SIGNOFF}</p>
+      <p className="font-hand px-2 pt-4 text-xl text-muted">{APP_SIGNOFF}</p>
     </aside>
   );
 }
