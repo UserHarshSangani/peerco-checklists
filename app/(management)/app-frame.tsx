@@ -51,6 +51,7 @@ export function AppFrame({
         .eq("status", "needs_confirmation")
         .gte("business_date", weekAgo),
       supabase.from("cover_requests").select("id", { count: "exact", head: true }).eq("status", "escalated").gte("business_date", todayInKolkata()),
+      supabase.from("advances").select("id", { count: "exact", head: true }).eq("status", "pending"),
     ]).then((results) => {
       if (cancelled) return;
       setWaitingApprovals(results.reduce((sum, r) => sum + (r.error ? 0 : (r.count ?? 0)), 0));

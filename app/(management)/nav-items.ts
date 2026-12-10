@@ -24,6 +24,7 @@ import {
   Store,
   Sun,
   Users,
+  Wallet,
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
@@ -64,6 +65,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/team/leave", label: "Leave", icon: Plane, group: "TEAM" },
   { href: "/team/cover", label: "Cover", icon: HandHelping, group: "TEAM" },
   { href: "/team/gullak", label: "Gullak", icon: PiggyBank, group: "TEAM" },
+  { href: "/team/advances", label: "Advances", icon: Wallet, group: "TEAM" },
   { href: "/team/shifts", label: "Shifts and minimums", icon: AlarmClock, group: "TEAM" },
   {
     href: "/team/letter",

@@ -17,6 +17,8 @@ const URLS: Record<string, string> = {
   cover_awarded: "/me",
   cover_cancelled: "/me",
   leave_decided: "/me",
+  advance_decided: "/me",
+  advance_requested: "/team/advances",
   gullak_unlocked: "/me",
   cover_filled: "/team/cover",
   cover_unfilled: "/team/cover",
@@ -47,6 +49,7 @@ function vars(payload: Payload): Record<string, string> {
 export function pushMessage(kind: string, payload: Payload, id: string): PushMessage | null {
   let k = kind;
   if (kind === "leave_decided") k = payload.approved ? "leave_approved" : "leave_rejected";
+  if (kind === "advance_decided") k = payload.approved ? "advance_approved" : "advance_rejected";
   if (kind === "leave_cancelled") k = payload.staff_id ? "leave_cancelled_by_staff" : "leave_cancelled_by_manager";
   if (kind === "cover_offer" && typeof payload.amount_paise !== "number") k = "cover_offer_comp_off";
   const titleKey = `team.push.${k}.title` as TranslationKey;

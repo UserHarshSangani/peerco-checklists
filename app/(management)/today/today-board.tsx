@@ -17,11 +17,13 @@ import {
   Plane,
   RefreshCw,
   Users,
+  Wallet,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/language-context";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { formatDateLabel, todayInKolkata } from "@/lib/date";
+import { formatINR } from "@/lib/team/money";
 import { getTeamSettings } from "@/lib/team/settings/get-team-settings";
 import { checkState, clockIST, type AttendanceEvent } from "@/lib/team/engines/attendance";
 import { coverageGaps, type CoverageGap, type StaffingMinimum } from "@/lib/team/engines/coverage";
@@ -44,6 +46,8 @@ import { useToast } from "@/components/ui/toast";
 import { Field, TextInput } from "@/components/team/fields";
 import { dateRangeLabel } from "@/app/me/my-leave";
 import { skillLabel } from "../team/shifts/minimums-tab";
+import { ApproveAdvanceModal, type AdvanceToDecide } from "../team/advances/approve-advance-modal";
+import { decideAdvance, RejectAdvanceModal } from "../team/advances/advances-board";
 
 type Person = { id: string; name: string };
 type Profile = { staff_id: string; date_of_birth: string | null; joining_date: string | null };
@@ -61,6 +65,7 @@ type LeaveRow = {
   created_at: string;
 };
 type LeaveTypeRow = { id: string; name: string; paid: boolean };
+type AdvanceRow = { id: string; staff_id: string; amount_paise: number; reason: string | null; created_at: string };
 type BankRow = { id: string; staff_id: string; account_holder_name: string; account_last4: string; ifsc: string; requested_at: string };
 type EventRow = AttendanceEvent & { staff_id: string; business_date: string };
 type CoverRow = {
@@ -85,6 +90,8 @@ type Data = {
   todayEvents: EventRow[];
   toConfirm: EventRow[];
   bank: BankRow[];
+  advances: AdvanceRow[];
+  maxAdvanceMonths: number;
   cover: CoverRow[];
   proofs: Record<string, string>;
   dayMinutes: number;
@@ -94,6 +101,7 @@ type Data = {
 type Approval =
   | { kind: "leave"; at: string; row: LeaveRow }
   | { kind: "bank"; at: string; row: BankRow }
+  | { kind: "advance"; at: string; row: AdvanceRow }
   | { kind: "checkout"; at: string; row: EventRow }
   | { kind: "cover"; at: string; row: CoverRow };
 
@@ -121,11 +129,12 @@ export function TodayBoard({ outletId }: { outletId: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [reject, setReject] = useState<Reject | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [advanceDialog, setAdvanceDialog] = useState<{ kind: "approve" | "reject"; advance: AdvanceToDecide } | null>(null);
 
   const load = useCallback(async () => {
     const weekEnd = addDays(today, WEEK_DAYS);
     const weekAgo = addDays(today, -7);
-    const [staffRes, profileRes, typesRes, leaveRes, ledgerRes, minimumsRes, eventsRes, confirmRes, bankRes, coverRes] = await Promise.all([
+    const [staffRes, profileRes, typesRes, leaveRes, ledgerRes, minimumsRes, eventsRes, confirmRes, bankRes, coverRes, advanceRes] = await Promise.all([
       supabase.from("staff").select("id, name").eq("outlet_id", outletId).eq("active", true).order("name"),
       supabase.from("staff_profiles").select("staff_id, date_of_birth, joining_date").eq("outlet_id", outletId),
       supabase.from("leave_types").select("id, name, paid").eq("outlet_id", outletId),
@@ -159,6 +168,13 @@ export function TodayBoard({ outletId }: { outletId: string }) {
         .in("status", ["open", "escalated"])
         .gte("business_date", today)
         .order("business_date"),
+      // Like bank changes, only people who can see pay get advance rows.
+      supabase
+        .from("advances")
+        .select("id, staff_id, amount_paise, reason, created_at")
+        .eq("outlet_id", outletId)
+        .eq("status", "pending")
+        .order("created_at"),
     ]);
     const failed = [staffRes, profileRes, typesRes, leaveRes, ledgerRes, minimumsRes, eventsRes, confirmRes, coverRes].find((r) => r.error);
     if (failed?.error) return showError(t("team.today.loadError", { error: failed.error.message }));
@@ -192,10 +208,12 @@ export function TodayBoard({ outletId }: { outletId: string }) {
 
     let dayMinutes = 480;
     let graceMinutes = 10;
+    let maxAdvanceMonths = 3;
     try {
       const settings = await getTeamSettings(supabase, outletId);
       dayMinutes = settings["hours.standard_shift_minutes"];
       graceMinutes = settings["attendance.grace_minutes"];
+      maxAdvanceMonths = settings["advances.max_recovery_months"];
     } catch {
       // Defaults are fine for display if settings can't be read.
     }
@@ -218,6 +236,8 @@ export function TodayBoard({ outletId }: { outletId: string }) {
       todayEvents: (eventsRes.data ?? []) as EventRow[],
       toConfirm: (confirmRes.data ?? []) as EventRow[],
       bank: bankRes.error ? [] : ((bankRes.data ?? []) as BankRow[]),
+      advances: advanceRes.error ? [] : ((advanceRes.data ?? []) as AdvanceRow[]),
+      maxAdvanceMonths,
       cover: (coverRes.data ?? []) as CoverRow[],
       proofs,
       dayMinutes,
@@ -251,6 +271,18 @@ export function TodayBoard({ outletId }: { outletId: string }) {
     return true;
   }
 
+  async function runAdvance(args: Parameters<typeof decideAdvance>[2], success: TranslationKey) {
+    const result = await decideAdvance(supabase, t, args);
+    if (!result.ok) {
+      showError(result.message);
+      return false;
+    }
+    showSuccess(t(success));
+    setAdvanceDialog(null);
+    void load();
+    return true;
+  }
+
   if (!data) {
     return (
       <main className="flex-1 p-4 sm:p-6">
@@ -267,6 +299,7 @@ export function TodayBoard({ outletId }: { outletId: string }) {
   const approvals: Approval[] = [
     ...data.pendingLeave.map((row) => ({ kind: "leave" as const, at: row.created_at, row })),
     ...data.bank.map((row) => ({ kind: "bank" as const, at: row.requested_at, row })),
+    ...data.advances.map((row) => ({ kind: "advance" as const, at: row.created_at, row })),
     ...data.toConfirm.map((row) => ({ kind: "checkout" as const, at: row.at, row })),
     ...data.cover.filter((row) => row.status === "escalated").map((row) => ({ kind: "cover" as const, at: row.created_at, row })),
   ].sort((a, b) => a.at.localeCompare(b.at));
@@ -461,6 +494,27 @@ export function TodayBoard({ outletId }: { outletId: string }) {
                     </Card>
                   );
                 }
+                if (item.kind === "advance") {
+                  const r = item.row;
+                  const advance: AdvanceToDecide = { id: r.id, name: nameOf(r.staff_id), amount_paise: r.amount_paise, created_at: r.created_at };
+                  return (
+                    <Card key={`advance-${r.id}`}>
+                      <ItemHeader icon={Wallet} kind={t("team.today.kind.advance")} name={nameOf(r.staff_id)} />
+                      <p className="text-sm text-text">
+                        {t("team.today.advanceLine", { amount: formatINR(r.amount_paise), date: formatDateLabel(r.created_at.slice(0, 10)) })}
+                      </p>
+                      {r.reason && <p className="text-sm text-muted">“{r.reason}”</p>}
+                      <Actions>
+                        <Button variant="secondary" className="flex-1" onClick={() => setAdvanceDialog({ kind: "reject", advance })}>
+                          {t("team.leave.reject")}
+                        </Button>
+                        <Button className="flex-1" onClick={() => setAdvanceDialog({ kind: "approve", advance })}>
+                          {t("team.leave.approve")}
+                        </Button>
+                      </Actions>
+                    </Card>
+                  );
+                }
                 if (item.kind === "checkout") {
                   const e = item.row;
                   return (
@@ -596,6 +650,23 @@ export function TodayBoard({ outletId }: { outletId: string }) {
         </div>
       </section>
 
+      {advanceDialog?.kind === "approve" && (
+        <ApproveAdvanceModal
+          advance={advanceDialog.advance}
+          maxMonths={data.maxAdvanceMonths}
+          onClose={() => setAdvanceDialog(null)}
+          onSubmit={(months, paidOn, note) =>
+            runAdvance({ p_advance: advanceDialog.advance.id, p_approve: true, p_months: months, p_paid_on: paidOn, p_note: note }, "team.advance.approved")
+          }
+        />
+      )}
+      {advanceDialog?.kind === "reject" && (
+        <RejectAdvanceModal
+          advance={advanceDialog.advance}
+          onClose={() => setAdvanceDialog(null)}
+          onSubmit={(note) => runAdvance({ p_advance: advanceDialog.advance.id, p_approve: false, p_note: note }, "team.advance.rejected")}
+        />
+      )}
       {reject && (
         <RejectModal
           name={reject.name}
