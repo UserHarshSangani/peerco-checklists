@@ -7,19 +7,18 @@ import { useLanguage } from "@/lib/i18n/language-context";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { todayInKolkata } from "@/lib/date";
 import { getTeamSettings } from "@/lib/team/settings/get-team-settings";
-import type { CoverageShift, StaffingMinimum } from "@/lib/team/engines/coverage";
+import type { StaffingMinimum } from "@/lib/team/engines/coverage";
+import { impactForRequest, impactSnapshot, isRosteredDuring, type ImpactRosterRow } from "@/lib/team/leave-impact";
 import {
   balances as sumBalances,
-  datesBetween,
   formatLeaveDays,
-  leaveImpact,
   parseRules,
   rulesToJson,
   splitPaid,
   type DayImpact,
   type LeaveType,
 } from "@/lib/team/engines/leave";
-import { addDays, type Segment } from "@/lib/team/engines/time";
+import { addDays } from "@/lib/team/engines/time";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -46,14 +45,7 @@ type Request = {
 };
 type Person = { id: string; name: string };
 type TypeRow = LeaveType & { accrualRaw: unknown };
-type RosterRow = {
-  staff_id: string;
-  business_date: string;
-  kind: "work" | "weekly_off";
-  segments: Segment[];
-  extended_until: string | null;
-  role_skill: string | null;
-};
+type RosterRow = ImpactRosterRow;
 
 type Data = {
   people: Person[];
@@ -194,37 +186,11 @@ export function LeaveBoard({ outletId }: { outletId: string }) {
   }
 
   function impactFor(request: Request): DayImpact[] {
-    const dates = datesBetween(request.from_date, request.to_date);
-    const awayFull = new Set(
-      upcoming
-        .filter((r) => !r.leaving_at)
-        .flatMap((r) => datesBetween(r.from_date, r.to_date).map((d) => `${r.staff_id}|${d}`)),
-    );
-    const shiftsByDate = new Map<string, CoverageShift[]>();
-    for (const e of data!.roster) {
-      if (e.kind !== "work" || awayFull.has(`${e.staff_id}|${e.business_date}`)) continue;
-      const list = shiftsByDate.get(e.business_date) ?? [];
-      list.push({
-        staffId: e.staff_id,
-        skill: e.role_skill,
-        segments: e.segments,
-        extendedUntil: e.extended_until ? e.extended_until.slice(0, 5) : null,
-      });
-      shiftsByDate.set(e.business_date, list);
-    }
-    return leaveImpact({
-      staffId: request.staff_id,
-      dates,
-      shiftsByDate,
-      minimums: data!.minimums,
-      leavingAt: request.leaving_at ? request.leaving_at.slice(0, 5) : null,
-    });
+    return impactForRequest(request, data!.roster, upcoming, data!.minimums);
   }
 
   function isRostered(request: Request) {
-    return data!.roster.some(
-      (e) => e.staff_id === request.staff_id && e.business_date >= request.from_date && e.business_date <= request.to_date,
-    );
+    return isRosteredDuring(request, data!.roster);
   }
 
   return (
@@ -311,7 +277,7 @@ export function LeaveBoard({ outletId }: { outletId: string }) {
                       onClick={() =>
                         void rpc(
                           "team_decide_leave",
-                          { p_request: r.id, p_approve: true, p_note: null, p_impact: impact.map((d) => ({ date: d.date, gaps: d.newGaps, added: d.addedShortfall })) },
+                          { p_request: r.id, p_approve: true, p_note: null, p_impact: impactSnapshot(impact) },
                           "team.leave.approved",
                         )
                       }

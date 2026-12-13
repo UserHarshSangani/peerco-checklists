@@ -8,6 +8,7 @@ import type { MyBank, MyDetails } from "./my-details";
 import type { MyLeave, MyLeaveRequest } from "./my-leave";
 import type { MyCover } from "./my-cover";
 import type { MyGullak } from "./my-gullak";
+import type { MyAdvance, MyAdvanceRow } from "./my-advance";
 import { parseRules, type LeaveType } from "@/lib/team/engines/leave";
 
 // Home screen for a staff member signed in on their own phone: who they
@@ -76,9 +77,19 @@ export default async function MePage() {
       ])
     : [{ data: null }, { data: null }, null];
 
-  const [{ data: coverData }, { data: gullakData }] = me
-    ? await Promise.all([supabase.rpc("team_my_cover_offers"), supabase.rpc("team_my_gullak")])
-    : [{ data: null }, { data: null }];
+  const [{ data: coverData }, { data: gullakData }, { data: advanceQuote }, { data: advanceRows }] = me
+    ? await Promise.all([
+        supabase.rpc("team_my_cover_offers"),
+        supabase.rpc("team_my_gullak"),
+        supabase.rpc("team_my_advance_quote"),
+        supabase
+          .from("advances")
+          .select("id, amount_paise, reason, status, paid_on, decision_note, recovery_schedule, created_at")
+          .eq("staff_id", me.staff_id)
+          .order("created_at", { ascending: false })
+          .limit(6),
+      ])
+    : [{ data: null }, { data: null }, { data: null }, { data: null }];
 
   const [{ data: leaveTypes }, { data: ledger }, { data: leaveRequests }, { data: offs }, { data: leaveSettings }] = me
     ? await Promise.all([
@@ -161,6 +172,7 @@ export default async function MePage() {
       leave={leave}
       cover={(coverData ?? null) as MyCover | null}
       gullak={(gullakData ?? null) as MyGullak | null}
+      advance={advanceQuote ? { quote: advanceQuote as MyAdvance["quote"], rows: (advanceRows ?? []) as MyAdvanceRow[] } : null}
       linked={Boolean(me)}
       name={staffName}
       outletName={one(me?.outlets ?? null)?.name ?? null}

@@ -7,7 +7,7 @@ import { NAV_ITEMS, BOTTOM_TAB_HREFS, BOTTOM_TAB_LABELS } from "./nav-items";
 // The condensed 4-item bar shown on phones/tablets for management roles.
 // Device/tablet logins never render this — they have their own /tablet
 // header and no bottom bar at all.
-export function BottomTabBar() {
+export function BottomTabBar({ badgeCounts = {} }: { badgeCounts?: Record<string, number> }) {
   const pathname = usePathname();
   const items = BOTTOM_TAB_HREFS.map((href) => ({
     href,
@@ -32,11 +32,17 @@ export function BottomTabBar() {
             }`}
           >
             <span
-              className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
+              className={`relative flex h-7 w-12 items-center justify-center rounded-full transition ${
                 active ? "bg-accent/15" : ""
               }`}
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
+              {!!badgeCounts[item.href] && (
+                <span className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-semibold leading-none text-white">
+                  {badgeCounts[item.href]}
+                  <span className="sr-only"> waiting</span>
+                </span>
+              )}
             </span>
             {item.label}
           </Link>

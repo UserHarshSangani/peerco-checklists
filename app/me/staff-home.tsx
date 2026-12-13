@@ -11,6 +11,7 @@ import { MyBankCard, MyDetailsCard, type MyBank, type MyDetails } from "./my-det
 import { MyLeaveCard, type MyLeave } from "./my-leave";
 import { MyCoverCard, type MyCover } from "./my-cover";
 import { MyGullakCard, type MyGullak } from "./my-gullak";
+import { MyAdvanceCard, type MyAdvance } from "./my-advance";
 
 export type StaffShift = {
   business_date: string;
@@ -34,6 +35,7 @@ type Props = {
   leave: MyLeave | null;
   cover: MyCover | null;
   gullak: MyGullak | null;
+  advance: MyAdvance | null;
 };
 
 function formatDate(iso: string): string {
@@ -45,7 +47,7 @@ function formatDate(iso: string): string {
   });
 }
 
-export function StaffHome({ linked, name, outletName, joiningDate, mobile, pay, today, checkedInAt, shifts, details, bank, leave, cover, gullak }: Props) {
+export function StaffHome({ linked, name, outletName, joiningDate, mobile, pay, today, checkedInAt, shifts, details, bank, leave, cover, gullak, advance }: Props) {
   const { t } = useLanguage();
 
   return (
@@ -110,6 +112,7 @@ export function StaffHome({ linked, name, outletName, joiningDate, mobile, pay, 
           {gullak?.enabled && <MyGullakCard gullak={gullak} checkedIn={Boolean(checkedInAt)} />}
           {cover && <MyCoverCard cover={cover} />}
           {leave && <MyLeaveCard leave={leave} />}
+          {advance && <MyAdvanceCard advance={advance} />}
           {details && <MyDetailsCard details={details} />}
           {details && <MyBankCard bank={bank} name={details.name} />}
         </>

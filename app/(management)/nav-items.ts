@@ -22,7 +22,9 @@ import {
   Settings,
   SlidersHorizontal,
   Store,
+  Sun,
   Users,
+  Wallet,
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
@@ -41,6 +43,7 @@ export type NavItem = {
 // The exact, role-filtered item set from the approved nav — admin/owner see
 // all of it, manager sees everything except Sales, Mapping and Outlets.
 export const NAV_ITEMS: NavItem[] = [
+  { href: "/today", label: "Today", icon: Sun, group: "OPERATE" },
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, group: "OPERATE" },
   { href: "/checklists", label: "Checklists", icon: ClipboardCheck, group: "OPERATE" },
   { href: "/stock", label: "Stock", icon: Package, group: "OPERATE" },
@@ -62,6 +65,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/team/leave", label: "Leave", icon: Plane, group: "TEAM" },
   { href: "/team/cover", label: "Cover", icon: HandHelping, group: "TEAM" },
   { href: "/team/gullak", label: "Gullak", icon: PiggyBank, group: "TEAM" },
+  { href: "/team/advances", label: "Advances", icon: Wallet, group: "TEAM" },
   { href: "/team/shifts", label: "Shifts and minimums", icon: AlarmClock, group: "TEAM" },
   {
     href: "/team/letter",
@@ -108,10 +112,10 @@ export function navItemsForRole(role: string | null): NavItem[] {
 
 // The condensed set shown in the mobile bottom tab bar for every
 // management role (device/tablet logins never see this bar at all).
-export const BOTTOM_TAB_HREFS = ["/dashboard", "/stock", "/variance", "/staff"];
+export const BOTTOM_TAB_HREFS = ["/today", "/dashboard", "/stock", "/staff"];
 export const BOTTOM_TAB_LABELS: Record<string, string> = {
-  "/dashboard": "Today",
+  "/today": "Today",
+  "/dashboard": "Overview",
   "/stock": "Stock",
-  "/variance": "Variance",
   "/staff": "Staff",
 };
